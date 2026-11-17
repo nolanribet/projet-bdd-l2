@@ -1,0 +1,16 @@
+
+.cache/
+.config/
+.copilot/
+.vscode-server/
+.ssh/
+.bash_logout
+.bashrc
+.bash_history
+.profile
+.wget-hsts
+.gitconfig
+
+
+bdd.php
+utility.php
