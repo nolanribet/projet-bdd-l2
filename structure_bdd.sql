@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost:3306
--- Généré le : mar. 24 nov. 2026 à 15:56
+-- Généré le : mar. 24 nov. 2026 à 18:51
 -- Version du serveur : 10.11.19-MariaDB-0+deb12u1
 -- Version de PHP : 8.2.35
 
@@ -177,8 +177,8 @@ CREATE TABLE `Noter` (
 CREATE TABLE `Periode` (
   `id_periode` int(11) NOT NULL,
   `titre` varchar(100) NOT NULL,
-  `date_debut` date NOT NULL,
-  `date_fin` date NOT NULL,
+  `date_debut` datetime NOT NULL,
+  `date_fin` datetime NOT NULL,
   `couleur` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
