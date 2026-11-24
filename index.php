@@ -1,6 +1,11 @@
 <?php
 include_once "bdd.php";
 include_once "utility.php";
+include_once "routes/crud_activities.php";
+include_once "routes/crud_learners.php";
+include_once "routes/crud_states.php";
+include_once "routes/crud_teamps.php";
+include_once "routes/crud_trainers.php";
 
 get("/learners/:learnerId", function ($param) {
     $learner_id = $param['learnerId'];
