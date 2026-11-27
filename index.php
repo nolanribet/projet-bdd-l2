@@ -4,6 +4,7 @@ include_once "utility.php";
 
 $bdd = db();
 
+include_once "functions.php";
 include_once "routes/crud_activities.php";
 include_once "routes/crud_learners.php";
 include_once "routes/crud_states.php";
