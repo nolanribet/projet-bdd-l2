@@ -54,5 +54,45 @@ function getLearnerData($bdd, $id_learner) {
 
 
 
+function getTeamsData($bdd, $id_team) {
+    // on récupère les infos en bdd
+
+    /* 
+    team :  
+        - id  #
+        - name   # 
+        - coin (crédits)   #
+        - learners (liste étudiants)  #
+        - sessions (liste sessions)
+
+     */
+
+    $sqlTeams = "SELECT * FROM Groupe WHERE id_groupe ='$id_team'";
+    $resTeams = mysqli_query($bdd, $sqlTeams);
+    $teams = mysqli_fetch_assoc($resTeams);
+
+    $sqlLearners = "SELECT id_etudiant FROM Etudiant WHERE id_groupe ='$id_team'";
+    $resLearners = mysqli_query($bdd, $sqlLearners);
+    $learners = [];
+    while($row = mysqli_fetch_assoc($resLearners)) {
+        $learners[] = getLearnerData($bdd, $row['id_etudiant']);
+    }
+
+    // ------- AJOUTER SESSION QUAND CRUD FAIT
+
+
+    // on retourne au bon format
+
+    return [
+            "id" => (int) $teams['id_groupe'],
+            "name" => $teams['nom'],
+            "coin" => $teams['nb_credits'],
+            "learners" => $learners,
+            "sessions" => ""  //  ----------- AJOUTER SESSIONS
+    ];
+
+}
+
+
 
 ?>
