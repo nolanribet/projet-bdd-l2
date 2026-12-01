@@ -26,6 +26,33 @@ get("/learners/:learnerId", function ($param) use ($bdd) {
 
 });
 
+put("/learners/:learnerId", function ($param) use ($bdd) {
+    $id = $param["learnerId"];
+    $_Put = read_put();
 
+    $new_password = $PUT['password'];
+
+    $sql = "UPDATE Etudiant SET mot_de_passe = '$new_password' WHERE id_etudiant = '$id'";
+    $res = mysqli_query($bdd, $sql);
+
+    if ($res) {
+        return True;
+    }
+})
+
+
+put("/learners/:learnerId/state", function ($param) use ($bdd) {
+    $id = $param["learnerId"];
+    $_Put = read_put();
+
+    $new_state = $PUT['state_id'];
+
+    $sql = "UPDATE Etudiant SET id_statut = '$new_state' WHERE id_etudiant = '$id'";
+    $res = mysqli_query($bdd, $sql);
+
+    if ($res) {
+        return True;
+    }
+})
 
 ?>
