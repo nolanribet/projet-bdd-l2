@@ -95,4 +95,40 @@ function getTeamsData($bdd, $id_team) {
 
 
 
+// ===== TRAINERS ======
+
+
+function getTrainerData($bdd, $id_trainer) {
+    // on récupère les infos en bdd
+
+    $sqlTrainer = "SELECT * FROM Enseignant WHERE id_etudiant='$id_learner'";
+    $resTrainer = mysqli_query($bdd, $sqlTrainer);
+    $trainer = mysqli_fetch_assoc($resTrainer);
+
+    $sqlRoles = "SELECT ... FROM Enseignant e JOIN Prend p ON e.id_enseignant = p.id_enseignant JOIN Role r ON p.id_role = r.id_role WHERE id_enseignant = '$id_trainer'";
+    $resRoles = mysqli_query($bdd, $sqlRoles);
+    $trainersRoles = [];
+    while($row = mysqli_fetch_assoc($resRoles)) {
+        $row['niveau_competence'] = (int) $row['niveau_competence'];
+        $trainersRoles[] = $row;
+    }
+    
+    // ----- Rajouter session une fois le crud
+
+    // on retourne au bon format
+
+    return [
+            "id" => (int) $trainer['id_etudiant'],
+            "firstName" => $trainer['prenom'],
+            "lastName" => $trainer['nom'],
+            "email" => $trainer['email'],
+            "roles" => $learnerRoles,
+            "marks" => ""
+    ];
+
+}
+
+?>
+
+
 ?>
