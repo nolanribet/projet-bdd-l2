@@ -101,7 +101,7 @@ function getTeamsData($bdd, $id_team) {
 function getTrainerData($bdd, $id_trainer) {
     // on récupère les infos en bdd
 
-    $sqlTrainer = "SELECT * FROM Enseignant WHERE id_etudiant='$id_learner'";
+    $sqlTrainer = "SELECT * FROM Enseignant WHERE id_etudiant='$id_trainer'";
     $resTrainer = mysqli_query($bdd, $sqlTrainer);
     $trainer = mysqli_fetch_assoc($resTrainer);
 
