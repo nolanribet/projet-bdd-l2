@@ -169,10 +169,10 @@ function getTrainerData($bdd, $id_trainer) {
             "date" => $row['date_heure'],
             "room" => [
                 "building" => $row['batiment'],
-                "number" => $row['num_salle'],
+                "number" => (int) $row['num_salle'],
             ],
             "activity" => [
-                "id" => $sessionActivity['id_activite'],
+                "id" => (int) $sessionActivity['id_activite'],
                 "name" => $sessionActivity['nom'],
             ]      
         ];
@@ -184,8 +184,8 @@ function getTrainerData($bdd, $id_trainer) {
             "id" => (int) $trainer['id_enseignant'],
             "firstName" => $trainer['prenom'],
             "lastName" => $trainer['nom'],
-            "email" => $trainer['email'],
-            "roles" => $trainersRoles,
+            "mail" => $trainer['email'],
+            "roles" => [$trainersRoles],
             "sessions" => $sessions,
     ];
 
