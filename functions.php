@@ -68,7 +68,7 @@ function getTeamsData($bdd, $id_team) {
         - name   # 
         - coin (crédits)   #
         - learners (liste étudiants)  #
-        - sessions (liste sessions)
+        - sessions (liste sessions)  #
 
      */
 
@@ -87,19 +87,39 @@ function getTeamsData($bdd, $id_team) {
 
     $sqlSession = "SELECT s.id_session, s.id_enseignant FROM Groupe g JOIN Inscrire i ON g.id_groupe = i.id_groupe JOIN Session s ON i.id_session = s.id_session WHERE g.id_groupe ='$id_team'";
     $resSession = mysqli_query($bdd, $sqlSession);
-    $session = mysqli_fetch_assoc($resSession);
 
-    $id_session = (int) $session['id_session'];
+    while($session = mysqli_fetch_assoc($resSession)) {
 
-    $sqlSessionActivity = "SELECT a.id_activite, a.nom, a.syllabus, a.nb_credits, a.max_groupe FROM Session s JOIN Activite a ON s.id_activite = a.id_activite WHERE s.id_session = $id_session";
-    $resSessionActivity = mysqli_query($bdd, $sqlSessionActivity);
-    $sessionActivity = mysqli_fetch_assoc($resSessionActivity);
+        $id_session = (int) $session['id_session'];
 
-    $id_activite = (int) $sessionActivity['id_activite'];
+        $sqlSessionActivity = "SELECT a.id_activite, a.nom, a.syllabus, a.nb_credits, a.max_groupe FROM Session s JOIN Activite a ON s.id_activite = a.id_activite WHERE s.id_session = $id_session";
+        $resSessionActivity = mysqli_query($bdd, $sqlSessionActivity);
+        $sessionActivity = mysqli_fetch_assoc($resSessionActivity);
 
-    $sqlSessionPeriod = "SELECT p.titre, p.date_debut, p.date_fin, p.couleur FROM Activite a JOIN Periode p ON a.id_periode = p.id_periode WHERE a.id_activite = $id_activite";
-    $resSessionPeriod = mysqli_query($bdd, $sqlSessionPeriod);
-    $sessionPeriod = mysqli_fetch_assoc($resSessionPeriod);
+        $id_activite = (int) $sessionActivity['id_activite'];
+
+        $sqlSessionPeriod = "SELECT p.titre, p.date_debut, p.date_fin, p.couleur FROM Activite a JOIN Periode p ON a.id_periode = p.id_periode WHERE a.id_activite = $id_activite";
+        $resSessionPeriod = mysqli_query($bdd, $sqlSessionPeriod);
+        $sessionPeriod = mysqli_fetch_assoc($resSessionPeriod);
+    
+        $sessions[] = [
+            "id"        => $id_session,
+            "trainerId" => (int) $session['id_enseignant'],
+            "activity"  => [
+                "id"       => (int) $id_activite,
+                "name"     => $sessionActivity['nom'],
+                "syllabus" => $sessionActivity['syllabus'],
+                "coin"     => $sessionActivity['nb_credits'],
+                "maxTeams" => $sessionActivity['max_groupe']
+            ],
+            "period"   => [
+                    "title"     => $sessionPeriod['titre'],
+                    "startDate" => $sessionPeriod['date_debut'],
+                    "endDate"   => $sessionPeriod['date_fin'],
+                    "color"     => $sessionPeriod['couleur']
+                ]
+        ];
+    }
 
     // on retourne au bon format
 
@@ -108,23 +128,7 @@ function getTeamsData($bdd, $id_team) {
             "name" => $teams['nom'],
             "coin" => $teams['nb_credits'],
             "learners" => $learners,
-            "sessions" => [
-                "id" => $id_session,
-                "trainerId" => $session['id_enseignant'],
-                "activity" => [
-                    "id" => $sessionActivity['id_activite'],
-                    "name" => $sessionActivity['nom'],
-                    "syllabus" => $sessionActivity['syllabus'],
-                    "coin" => $sessionActivity['nb_credits'],
-                    "maxTeams" => $sessionActivity['max_groupe']
-                ]
-            ],
-            "period" => [
-                "title" => $sessionPeriod['titre'],
-                "startDate" => $sessionPeriod['date_debut'],
-                "endDate" => $sessionPeriod['date_fin'],
-                "color" => $sessionPeriod['couleur']
-            ],
+            "sessions" => $sessions,
     ];
 }
 
