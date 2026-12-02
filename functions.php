@@ -110,12 +110,11 @@ function getTrainerData($bdd, $id_trainer) {
     $resTrainer = mysqli_query($bdd, $sqlTrainer);
     $trainer = mysqli_fetch_assoc($resTrainer);
 
-    $sqlRoles = "SELECT r.nom FROM Enseignant e JOIN Prend p ON e.id_enseignant = p.id_enseignant JOIN Role r ON p.id_role = r.id_role WHERE id_enseignant = '$id_trainer'";
+    $sqlRoles = "SELECT r.nom FROM Enseignant e JOIN Prend p ON e.id_enseignant = p.id_enseignant JOIN Role r ON p.id_role = r.id_role WHERE e.id_enseignant = '$id_trainer'";
     $resRoles = mysqli_query($bdd, $sqlRoles);
     $trainersRoles = [];
     while($row = mysqli_fetch_assoc($resRoles)) {
-        $row['niveau_competence'] = (int) $row['niveau_competence'];
-        $trainersRoles[] = $row;
+        $trainersRoles[] = $row['nom'];
     }
     
     // ----- Rajouter session une fois le crud
@@ -123,38 +122,14 @@ function getTrainerData($bdd, $id_trainer) {
     // on retourne au bon format
 
     return [
-            "id" => (int) $trainer['id_etudiant'],
+            "id" => (int) $trainer['id_enseignant'],
             "firstName" => $trainer['prenom'],
             "lastName" => $trainer['nom'],
             "email" => $trainer['email'],
-            "roles" => $learnerRoles,
+            "roles" => $trainersRoles,
             "marks" => ""
     ];
 
 }
 
 
-//-------- STATES -------
-
-function getStateData($bdd) {
-    // on récupère les infos en bdd
-
-    $sqlState = "SELECT * FROM Statut ";
-    $resState = mysqli_query($bdd, $sqlState);
-    
-    $StateData = [];
-
-    // on retourne au bon format
-    while($row = mysqli_fetch_assoc($resState)) {
-        $row2 = [];
-        $row2['id'] = (int) $row['id_statut'];
-        $row2["title"] = $row['nom'];
-        $row2["color"] = $row['couleur'];
-        $row2["icon"] = $row['icone'];
-        $StateData[] = $row2;
-    }
-
-    return $StateData;
-
-}
-?>
