@@ -42,7 +42,7 @@ function getLearnerData($bdd, $id_learner) {
             "firstName" => $learner['prenom'],
             "lastName" => $learner['nom'],
             "email" => $learner['email'],
-            "team" => $learner['id_groupe'],
+            "team" => (int) $learner['id_groupe'],
             "state" => [
                     "id" => (int) $learnerState['id_statut'],
                     "title" => $learnerState['nom'],
@@ -109,8 +109,8 @@ function getTeamsData($bdd, $id_team) {
                 "id"       => (int) $id_activite,
                 "name"     => $sessionActivity['nom'],
                 "syllabus" => $sessionActivity['syllabus'],
-                "coin"     => $sessionActivity['nb_credits'],
-                "maxTeams" => $sessionActivity['max_groupe']
+                "coin"     => (int) $sessionActivity['nb_credits'],
+                "maxTeams" => (int) $sessionActivity['max_groupe']
             ],
             "period"   => [
                     "title"     => $sessionPeriod['titre'],
@@ -126,7 +126,7 @@ function getTeamsData($bdd, $id_team) {
     return [
             "id" => (int) $teams['id_groupe'],
             "name" => $teams['nom'],
-            "coin" => $teams['nb_credits'],
+            "coin" => (int) $teams['nb_credits'],
             "learners" => $learners,
             "sessions" => $sessions,
     ];
