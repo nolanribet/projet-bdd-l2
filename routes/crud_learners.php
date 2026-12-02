@@ -38,7 +38,7 @@ put("/learners/:learnerId", function ($param) use ($bdd) {
     if ($res) {
         return True;
     }
-})
+});
 
 
 put("/learners/:learnerId/state", function ($param) use ($bdd) {

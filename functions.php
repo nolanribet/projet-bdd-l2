@@ -129,6 +129,3 @@ function getTrainerData($bdd, $id_trainer) {
 }
 
 ?>
-
-
-?>
