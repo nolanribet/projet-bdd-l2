@@ -88,9 +88,9 @@ function getTeamsData($bdd, $id_team) {
     $sqlSession = "SELECT s.id_session, s.id_enseignant FROM Groupe g JOIN Inscrire i ON g.id_groupe = i.id_groupe JOIN Session s ON i.id_session = s.id_session WHERE g.id_groupe ='$id_team'";
     $resSession = mysqli_query($bdd, $sqlSession);
 
-    while($session = mysqli_fetch_assoc($resSession)) {
+    while($row = mysqli_fetch_assoc($resSession)) {
 
-        $id_session = (int) $session['id_session'];
+        $id_session = (int) $row['id_session'];
 
         $sqlSessionActivity = "SELECT a.id_activite, a.nom, a.syllabus, a.nb_credits, a.max_groupe FROM Session s JOIN Activite a ON s.id_activite = a.id_activite WHERE s.id_session = $id_session";
         $resSessionActivity = mysqli_query($bdd, $sqlSessionActivity);
@@ -104,7 +104,7 @@ function getTeamsData($bdd, $id_team) {
     
         $sessions[] = [
             "id"        => $id_session,
-            "trainerId" => (int) $session['id_enseignant'],
+            "trainerId" => (int) $row['id_enseignant'],
             "activity"  => [
                 "id"       => (int) $id_activite,
                 "name"     => $sessionActivity['nom'],
@@ -150,10 +150,35 @@ function getTrainerData($bdd, $id_trainer) {
     while($row = mysqli_fetch_assoc($resRoles)) {
         $trainersRoles[] = $row['nom'];
     }
-    
-    // ----- Rajouter session une fois le crud
 
-    // on retourne au bon format
+    // Partie session
+
+    $sqlSession = "SELECT * FROM Session s JOIN Enseignant e ON s.id_enseignant = e.id_enseignant WHERE e.id_enseignant='$id_trainer'";
+    $resSession = mysqli_query($bdd, $sqlSession);
+    $sessions = [];
+
+    while($row = mysqli_fetch_assoc($resSession)) {
+        $id_session = (int) $row['id_session'];
+
+        $sqlSessionActivity = "SELECT a.id_activite, a.nom FROM Enseignant e JOIN Session s ON e.id_enseignant = s.id_enseignant JOIN Activite a ON s.id_activite = a.id_activite WHERE e.id_enseignant='$id_trainer'";
+        $resSessionActivity = mysqli_query($bdd, $sqlSessionActivity);
+        $sessionActivity = mysqli_fetch_assoc($resSessionActivity);
+
+        $sessions[] = [
+            "id" => $id_session,
+            "date" => $row['date_heure'],
+            "room" => [
+                "building" => $row['batiment'],
+                "number" => $row['num_salle'],
+            ],
+            "activity" => [
+                "id" => $sessionActivity['id_activite'],
+                "name" => $sessionActivity['nom'],
+            ]      
+        ];
+    }
+
+   // on retourne au bon format
 
     return [
             "id" => (int) $trainer['id_enseignant'],
@@ -161,9 +186,7 @@ function getTrainerData($bdd, $id_trainer) {
             "lastName" => $trainer['nom'],
             "email" => $trainer['email'],
             "roles" => $trainersRoles,
-            "marks" => ""
+            "sessions" => $sessions,
     ];
 
 }
-
-
