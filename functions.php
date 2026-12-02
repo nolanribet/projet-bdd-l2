@@ -101,11 +101,11 @@ function getTeamsData($bdd, $id_team) {
 function getTrainerData($bdd, $id_trainer) {
     // on récupère les infos en bdd
 
-    $sqlTrainer = "SELECT * FROM Enseignant WHERE id_etudiant='$id_trainer'";
+    $sqlTrainer = "SELECT * FROM Enseignant WHERE id_enseignant='$id_trainer'";
     $resTrainer = mysqli_query($bdd, $sqlTrainer);
     $trainer = mysqli_fetch_assoc($resTrainer);
 
-    $sqlRoles = "SELECT ... FROM Enseignant e JOIN Prend p ON e.id_enseignant = p.id_enseignant JOIN Role r ON p.id_role = r.id_role WHERE id_enseignant = '$id_trainer'";
+    $sqlRoles = "SELECT r.nom FROM Enseignant e JOIN Prend p ON e.id_enseignant = p.id_enseignant JOIN Role r ON p.id_role = r.id_role WHERE id_enseignant = '$id_trainer'";
     $resRoles = mysqli_query($bdd, $sqlRoles);
     $trainersRoles = [];
     while($row = mysqli_fetch_assoc($resRoles)) {
