@@ -17,17 +17,22 @@ function getLearnerData($bdd, $id_learner) {
     $resSkills = mysqli_query($bdd, $sqlSkills);
     $learnerSkills = [];
     while($row = mysqli_fetch_assoc($resSkills)) {
-        $row['niveau_competence'] = (int) $row['niveau_competence'];
-        $learnerSkills[] = $row;
+        $row2 = [];
+        $row2['name'] = $row['nom'];
+        $row2['level'] = (int) $row['niveau_competence'];
+        $row2['color'] = $row['couleur'];
+        $row2['icon'] = $row['icone'];
+        $learnerSkills[] = $row2;
     }
     
     $sqlMarks = "SELECT n.id_activite, n.note FROM Noter n WHERE n.id_etudiant = '$id_learner'";
     $resMarks = mysqli_query($bdd, $sqlMarks);
     $learnerMarks = [];
     while($row = mysqli_fetch_assoc($resMarks)) {
-        $row['id_activite'] = (int) $row['id_activite'];
-        $row['note'] = (float) $row['note'];
-        $learnerMarks[] = $row;
+        $row2 = [];
+        $row2['activityId'] = (int) $row['id_activite'];
+        $row2['mark'] = (float) $row['note'];
+        $learnerMarks[] = $row2;
     }
 
     // on retourne au bon format
