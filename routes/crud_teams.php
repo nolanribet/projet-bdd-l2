@@ -6,7 +6,7 @@ get("/teams/:teamsId", function ($param) use ($bdd) {
     $data = getTeamsData($bdd, $team_id);
 
     if ($data) {  
-        return [$data];
+        return $data;
     }
 })
 
