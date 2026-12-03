@@ -17,7 +17,7 @@ post("/learners", function () use ($bdd) {
 
 
 get("/learners/:learnerId", function ($param) use ($bdd) { 
-    $id = $param["learnerId"];
+    $id = (int) $param["learnerId"];
     $data = getLearnerData($bdd, $id);
 
     if ($data) {  
@@ -27,17 +27,21 @@ get("/learners/:learnerId", function ($param) use ($bdd) {
 });
 
 put("/learners/:learnerId", function ($param) use ($bdd) {
-    $id = $param["learnerId"];
+    $id = (int) $param["learnerId"];
     $_PUT = read_put();
 
-    $new_password = $_PUT['password'];
+    $new_password = mysqli_real_escape_string($bdd, $_PUT['password']);
 
-    $sql = "UPDATE Etudiant SET mot_de_passe = '$new_password' WHERE id_etudiant = '$id'";
-    $res = mysqli_query($bdd, $sql);
+    if(isset($new_password)) {
+        $sql = "UPDATE Etudiant SET mot_de_passe = '$new_password' WHERE id_etudiant = '$id'";
+        $res = mysqli_query($bdd, $sql);
 
-    if ($res) {
-        return True;
+        if ($res) {
+            return True;
+        }
     }
+
+    
 });
 
 
@@ -47,11 +51,13 @@ put("/learners/:learnerId/state", function ($param) use ($bdd) {
 
     $new_state = $_PUT['state_id'];
 
-    $sql = "UPDATE Etudiant SET id_statut = '$new_state' WHERE id_etudiant = '$id'";
-    $res = mysqli_query($bdd, $sql);
+    if (isset($new_state)) {
+        $sql = "UPDATE Etudiant SET id_statut = '$new_state' WHERE id_etudiant = '$id'";
+        $res = mysqli_query($bdd, $sql);
 
-    if ($res) {
-        return True;
+        if ($res) {
+            return True;
+        }
     }
 })
 
