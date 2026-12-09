@@ -9,7 +9,6 @@ function getTeamsData($bdd, $id_team) {
         - coin (crédits)   #
         - learners (liste étudiants)  #
         - sessions (liste sessions)  #
-
      */
 
     $sqlTeams = "SELECT * FROM Groupe WHERE id_groupe ='$id_team'";
@@ -27,6 +26,8 @@ function getTeamsData($bdd, $id_team) {
 
     $sqlSession = "SELECT s.id_session, s.id_enseignant FROM Groupe g JOIN Inscrire i ON g.id_groupe = i.id_groupe JOIN Session s ON i.id_session = s.id_session WHERE g.id_groupe ='$id_team'";
     $resSession = mysqli_query($bdd, $sqlSession);
+
+    $sessions = [];
 
     while($row = mysqli_fetch_assoc($resSession)) {
 
@@ -62,7 +63,7 @@ function getTeamsData($bdd, $id_team) {
     }
 
     // on retourne au bon format
-    if ($teams && $sessions && $learners) {
+    if ($teams) {
         return [
                 "id" => (int) $teams['id_groupe'],
                 "name" => $teams['nom'],
