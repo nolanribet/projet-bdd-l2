@@ -190,3 +190,63 @@ function getTrainerData($bdd, $id_trainer) {
     ];
 
 }
+
+
+//------ACTIVITIES--------
+
+function getAllActivitiesData($bdd) {
+    // on récupère les infos en bdd
+
+    $sqlActivities = "SELECT * FROM Activite AS a
+    JOIN Periode p ON a.id_periode = p.id_periode";
+    $resActivities = mysqli_query($bdd, $sqlActivities);
+    
+    $ActivitiesData = [];
+
+    // on retourne au bon format
+    while($row = mysqli_fetch_assoc($resActivities)) {
+        $row2 = [];
+        $row2['id'] = (int) $row['id_activite'];
+        $row2["name"] = $row['nom'];
+        $row2["syllabus"] = $row['syllabus'];
+        $row2["coin"] = $row['nb_credits'];
+        $row2["maxTeams"] = $row['max_groupe'];
+        $row2["period"] = [
+            "title"     => $row['titre'],
+            "startDate" => $row['date_debut'],
+            "endDate"   => $row['date_fin'],
+            "color"     => $row['couleur']];
+        $ActivitiesData[] = $row2;
+    }
+
+    return $ActivitiesData;
+}
+
+function getActivityData($bdd, $id_activite) {
+    
+    //activité + sa periode(p.)
+    $sqlActivity = "SELECT a.id_activite, a.nom, a.syllabus, a.nb_credits,
+                           p.titre, p.date_debut, p.date_fin, p.couleur
+                    FROM Activite a
+                    JOIN Periode p ON a.id_periode = p.id_periode
+                    WHERE a.id_activite = $id_activite";
+
+    $resActivity = mysqli_query($bdd, $sqlActivity);
+    $activity = mysqli_fetch_assoc($resActivity);   //res
+
+    //retourne au format tab assoc
+    return [
+        "id"        => $activity['id_activite'],
+        "name"      => $activity['nom'],
+        "syllabus"  => $activity['syllabus'],
+        "maxTeams"  => $activity['max_groupe'],
+        "coin"      => $activity['nb_credits'],
+        "period"    => [
+            "title"     => $activity['titre'],
+            "startDate" => $activity['date_debut'],
+            "endDate"   => $activity['date_fin'],
+            "color"     => $activity['couleur']]
+    ];
+}
+
+?>

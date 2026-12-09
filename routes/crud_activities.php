@@ -1,4 +1,82 @@
 <?php
+get("/activities", function ($param) use ($bdd) { 
+    
+    //On récupère les inforations de tri
+    $date = $_GET["date"] ?? null;
+    $coin = $_GET["coin"] ?? null;
+    $name = $_GET["name"] ?? null;
+    $limit = $_GET["limit"] ?? null;
+    $offset = $_GET["offset"] ?? null;
+
+    // on récupère les infos en bdd
+    $sqlActivities = "SELECT * FROM Activite AS a
+        JOIN Periode p ON a.id_periode = p.id_periode";
+    //On ajoute les spécificités du tri
+    if ($date != null){
+        if ($date == "true"){
+            $sqlActivities .= " ORDER BY p.date_debut ASC";
+        }
+        else{
+            $sqlActivities .= " ORDER BY p.date_debut DESC";
+        }
+    }
+    else if ($coin != null){
+        if ($coin == "true"){
+            $sqlActivities .= " ORDER BY a.nb_credits ASC";
+        }
+        else{
+            $sqlActivities .= " ORDER BY a.nb_credits DESC";
+        }
+    }
+    else if ($name != null){
+        if ($name == "true"){
+            $sqlActivities .= " ORDER BY a.nom ASC";
+        }
+        else{
+            $sqlActivities .= " ORDER BY a.nom DESC";
+        }
+    }
+
+    if ($limit != NULL){
+        $sqlActivities .= " LIMIT " . (int)$limit;;
+    }
+  
+    
+
+    $resActivities = mysqli_query($bdd, $sqlActivities);
+    $ActivitiesData = [];
+
+    // on retourne au bon format
+    while($row = mysqli_fetch_assoc($resActivities)) {
+        $row2 = [];
+        $row2['id'] = (int) $row['id_activite'];
+        $row2["name"] = $row['nom'];
+        $row2["syllabus"] = $row['syllabus'];
+        $row2["coin"] = $row['nb_credits'];
+        $row2["maxTeams"] = $row['max_groupe'];
+        $row2["period"] = [
+            "title"     => $row['titre'],
+            "startDate" => $row['date_debut'],
+            "endDate"   => $row['date_fin'],
+            "color"     => $row['couleur']];
+        $ActivitiesData[] = $row2;
+    }
+    return $ActivitiesData;
+});
+
+get("/activities/:activityId", function ($param) use ($bdd) { 
+    $id = $param["activityId"];
+
+    if (isset($id)) {
+        $data = getActivitiesData($bdd, $id);
+        if ($data) {  
+            return $data;
+        }
+    }
+});
+
+
+
 
 
 // SESSION ACTIVITE
