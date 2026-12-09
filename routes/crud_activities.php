@@ -68,7 +68,7 @@ get("/activities/:activityId", function ($param) use ($bdd) {
     $id = $param["activityId"];
 
     if (isset($id)) {
-        $data = getActivitiesData($bdd, $id);
+        $data = getActivityData($bdd, $id);
         if ($data) {  
             return $data;
         }
@@ -78,51 +78,47 @@ get("/activities/:activityId", function ($param) use ($bdd) {
 
 
 
-
 // SESSION ACTIVITE
 
-get("/activities/:activityId/sessions/:sessionId", function ($param) use ($bdd) { 
-    $id_activity = $param["activityId"];
-    $id_session = $param["sessionId"];
-
+function getActivitySession ($bdd, $id_activity, $id_session) {
     if (isset($id_activity) && isset($id_session)) {
         $sqlSession = "SELECT * FROM Session WHERE id_session='$id_session'";
         $resSession = mysqli_query($bdd, $sqlSession);
         $session = mysqli_fetch_assoc($resSession);
 
-        $sessionRoom = [];
-        $sessionRoom["building"] = $session['batiment'];
-        $sessionRoom["number"] = $session['num_salle'];
-        
+        if ($session) {
+            $sessionRoom = [];
+            $sessionRoom["building"] = $session['batiment'];
+            $sessionRoom["number"] = $session['num_salle'];
+        }
 
         $sqlTrainers = "SELECT e.id_enseignant, e.prenom, e.nom FROM Session s JOIN Enseignant e ON s.id_enseignant = e.id_enseignant WHERE id_session='$id_session'";
         $resTrainers = mysqli_query($bdd, $sqlTrainers);
         $trainers = mysqli_fetch_assoc($resTrainers);
-
+           
         // on retourne au bon format
-
-        return [
-                "id" => (int) $session['id_session'],  //
-                "date" => $session['date_heure'],  
-                "trainer" => [
-                "id" => (int) $trainers["id_enseignant"],
-                "firstName" => $trainers["prenom"],
-                "lastName" => $trainers["nom"]
-                ],
-                "room" => [
-                    "building" => $sessionRoom["building"],
-                    "number" => (int) $sessionRoom["number"]
-                ]
-        ];
+        if ($session && $sessionRoom && $trainers) {
+            return [
+                    "id" => (int) $session['id_session'],  //
+                    "date" => $session['date_heure'],  
+                    "trainer" => [
+                    "id" => (int) $trainers["id_enseignant"],
+                    "firstName" => $trainers["prenom"],
+                    "lastName" => $trainers["nom"]
+                    ],
+                    "room" => [
+                        "building" => $sessionRoom["building"],
+                        "number" => (int) $sessionRoom["number"]
+                    ]
+            ];
+        }
     }
-});
+}
 
 
-post("/activities/:activityId/sessions/:sessionId", function ($param) use ($bdd) { 
-    $id_activity = (int) $param["activityId"];
-    $id_session = (int) $param["sessionId"];
-    $id_team = (int) $_POST["team_id"];
 
+
+function postActivitySession ($bdd, $id_activity, $id_session, $id_team) {
     // Vérifier que le groupe est pas déjà inscrit à l'activité
     $sqlDejaInscrit = "SELECT * FROM Inscrire WHERE id_groupe = '$id_team' AND id_session = '$id_session'";
     $resDejaInscrit = mysqli_query($bdd, $sqlDejaInscrit);
@@ -153,16 +149,11 @@ post("/activities/:activityId/sessions/:sessionId", function ($param) use ($bdd)
             return ["status" => true]; // On retourne le tableau associatif statut => true comme dans le swagger d'exemple 
         }
     }
-});
+}
 
-delete("/activities/:activityId/sessions/:sessionId", function ($param) use ($bdd) { 
-    $id_activity = (int) $param["activityId"];
-    $id_session = (int) $param["sessionId"];
 
-    // On récupère les infos du coeur de la requête en passant par la fonction dans utility
-    $_PUT = read_delete();
-    $id_team = (int) $_PUT["team_id"];
 
+function deleteActivitySession ($bdd, $id_activity, $id_session, $id_team) {
     // Pas de vérification supplémentaires comme des maximums ici
 
     // Si tout est bon on ajoute
@@ -175,7 +166,6 @@ delete("/activities/:activityId/sessions/:sessionId", function ($param) use ($bd
             return ["status" => true];
         }
     }
-});
-
+}
 
 ?>

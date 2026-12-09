@@ -53,6 +53,17 @@ get("/states", function ($param) use ($bdd) {
 });
 
 
+
+// TRAINERS
+
+get("/trainers/:trainerId", function ($param) use ($bdd) { 
+    $id = $param["trainerId"];
+    return(getTrainerData($bdd, $id));
+});
+
+
+
+
 // TEAMS
 
 get("/teams/:teamsId", function ($param) use ($bdd) {
@@ -65,30 +76,36 @@ get("/teams/:teamsId", function ($param) use ($bdd) {
 });
 
 
+// ACTIVITE 
+
+get("/activities/:activityId/sessions/:sessionId", function ($param) use ($bdd) { 
+    $id_activity = $param["activityId"];
+    $id_session = $param["sessionId"];
+
+    return(getActivitySession($bdd, $id_activity, $id_session));
+});
 
 
+post("/activities/:activityId/sessions/:sessionId", function ($param) use ($bdd) { 
+    $id_activity = (int) $param["activityId"];
+    $id_session = (int) $param["sessionId"];
+    $id_team = (int) $_POST["team_id"];
 
-// TRAINERS
+    return(postActivitySession($bdd, $id_activity, $id_session, $id_team));
+});
 
-get("/trainers/:trainerId", function ($param) use ($bdd) { 
-    $id = $param["trainerId"];
-    return(getTrainerData($bdd, $id));
+delete("/activities/:activityId/sessions/:sessionId", function ($param) use ($bdd) { 
+    $id_activity = (int) $param["activityId"];
+    $id_session = (int) $param["sessionId"];
+
+    // On récupère les infos du coeur de la requête en passant par la fonction dans utility
+    $_PUT = read_delete();
+    $id_team = (int) $_PUT["team_id"];
+
+    return(deleteActivitySession($bdd, $id_activity, $id_session, $id_team));
 });
 
 
 
-
-
-
-
-
-// get("/learners/:learnerId", function ($param) {
-//     $learner_id = $param['learnerId'];
-// });
-
-// put("/learners/:learnerId", function () {
-//     $_PUT = read_put();
-//     $user_pwd = $_PUT['password'];
-// });
 
 header("HTTP/1.0 404");
