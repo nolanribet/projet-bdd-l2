@@ -47,6 +47,12 @@ put("/learners/:learnerId/state", function ($param) use ($bdd) {
 
 
 
+// TRAINERS
+
+get("/trainers/:trainerId", function ($param) use ($bdd) { 
+    $id = $param["trainerId"];
+    return(getTrainerData($bdd, $id));
+});
 
 
 
