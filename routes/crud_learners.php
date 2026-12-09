@@ -34,23 +34,23 @@ function getLearnerData($bdd, $id_learner) {
     }
 
     // on retourne au bon format
-
-    return [
-            "id" => (int) $learner['id_etudiant'],
-            "firstName" => $learner['prenom'],
-            "lastName" => $learner['nom'],
-            "email" => $learner['email'],
-            "team" => (int) $learner['id_groupe'],
-            "state" => [
-                    "id" => (int) $learnerState['id_statut'],
-                    "title" => $learnerState['nom'],
-                    "color" => $learnerState['couleur'],
-                    "icon" => $learnerState['icone'],
-            ],
-            "skills" => $learnerSkills,
-            "marks" => $learnerMarks
-    ];
-
+    if ($learner && $learnerSkills && $learnerState && $learnerMarks) {
+        return [
+                "id" => (int) $learner['id_etudiant'],
+                "firstName" => $learner['prenom'],
+                "lastName" => $learner['nom'],
+                "email" => $learner['email'],
+                "team" => (int) $learner['id_groupe'],
+                "state" => [
+                        "id" => (int) $learnerState['id_statut'],
+                        "title" => $learnerState['nom'],
+                        "color" => $learnerState['couleur'],
+                        "icon" => $learnerState['icone'],
+                ],
+                "skills" => $learnerSkills,
+                "marks" => $learnerMarks
+        ];
+    }
 }
 
 function postLearner($bdd, $mail, $password) {
