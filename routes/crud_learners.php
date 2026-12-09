@@ -34,7 +34,7 @@ function getLearnerData($bdd, $id_learner) {
     }
 
     // on retourne au bon format
-    if ($learner && $learnerSkills && $learnerState && $learnerMarks) {
+    if ($learner && $learnerState) {
         return [
                 "id" => (int) $learner['id_etudiant'],
                 "firstName" => $learner['prenom'],
