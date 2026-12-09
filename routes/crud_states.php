@@ -1,6 +1,6 @@
 <?php
 
-get("/states", function ($param) use ($bdd) { 
+function getStates($bdd) {
     $sqlState = "SELECT * FROM Statut ";
     $resState = mysqli_query($bdd, $sqlState);
     
@@ -16,7 +16,9 @@ get("/states", function ($param) use ($bdd) {
         $StateData[] = $row2;
     }
 
-    return $StateData;
-});
+    if ($StateData) {
+        return $StateData;
+    }
+}
 
 ?>

@@ -46,12 +46,36 @@ put("/learners/:learnerId/state", function ($param) use ($bdd) {
 });
 
 
+// STATE 
+
+get("/states", function ($param) use ($bdd) { 
+    return(getStates($bdd));
+});
+
 
 // TRAINERS
 
 get("/trainers/:trainerId", function ($param) use ($bdd) { 
     $id = $param["trainerId"];
     return(getTrainerData($bdd, $id));
+});
+
+
+//MARK 
+
+post("/activities/:activityId/marks", function ($param) use ($bdd) { 
+    $id_activity = $param['activityId'];
+    $learner_id = $_POST['learner_id'];
+    $mark = $_POST['mark'];
+    
+    return postMark($bdd, $id_activity, $learner_id, $mark);
+});
+
+delete("/activities/:activityId/marks", function ($param) use ($bdd) {
+    $id_activity = $param["activityId"];
+    $learner_id =  read_delete()['learner_id'];
+
+    return deleteMark($bdd, $id_activity, $learner_id);
 });
 
 
