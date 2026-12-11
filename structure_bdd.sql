@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost:3306
--- Généré le : mar. 24 nov. 2026 à 18:51
+-- Généré le : ven. 11 déc. 2026 à 14:46
 -- Version du serveur : 10.11.19-MariaDB-0+deb12u1
--- Version de PHP : 8.2.35
+-- Version de PHP : 8.2.36
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -34,7 +34,8 @@ CREATE TABLE `Activite` (
   `nb_credits` int(11) NOT NULL DEFAULT 0,
   `id_periode` int(11) NOT NULL,
   `id_role` int(11) NOT NULL,
-  `niveau_competence` int(11) NOT NULL
+  `niveau_competence` int(11) NOT NULL,
+  `max_groupe` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -101,13 +102,6 @@ CREATE TABLE `Etudiant` (
   `id_groupe` int(11) DEFAULT NULL,
   `id_statut` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Déchargement des données de la table `Etudiant`
---
-
-INSERT INTO `Etudiant` (`id_etudiant`, `prenom`, `nom`, `email`, `mot_de_passe`, `id_groupe`, `id_statut`) VALUES
-(4, 'julie', 'poiret', 'a.b@gmail.com', 'mdp', NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -243,14 +237,6 @@ CREATE TABLE `Statut` (
   `couleur` varchar(100) NOT NULL,
   `icone` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Déchargement des données de la table `Statut`
---
-
-INSERT INTO `Statut` (`id_statut`, `nom`, `couleur`, `icone`) VALUES
-(1, 'En ligne', '#008000', 'online'),
-(2, 'Hors ligne', '#FAFAFA', 'offline');
 
 --
 -- Index pour les tables déchargées
@@ -406,7 +392,7 @@ ALTER TABLE `Enseignant`
 -- AUTO_INCREMENT pour la table `Etudiant`
 --
 ALTER TABLE `Etudiant`
-  MODIFY `id_etudiant` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id_etudiant` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `Groupe`
@@ -436,7 +422,7 @@ ALTER TABLE `Session`
 -- AUTO_INCREMENT pour la table `Statut`
 --
 ALTER TABLE `Statut`
-  MODIFY `id_statut` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_statut` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Contraintes pour les tables déchargées
