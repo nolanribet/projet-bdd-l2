@@ -4,10 +4,10 @@ include_once "utility.php";
 
 $bdd = db();
 
-include_once "functions.php";
+// On inclus tous les fichiers de crudx²
+include_once "routes/crud_comments.php";
 include_once "routes/crud_activities.php";
 include_once "routes/crud_marks.php";
-include_once "routes/crud_comments.php";
 include_once "routes/crud_learners.php";
 include_once "routes/crud_states.php";
 include_once "routes/crud_teams.php";
@@ -53,17 +53,6 @@ get("/states", function ($param) use ($bdd) {
 });
 
 
-
-// TRAINERS
-
-get("/trainers/:trainerId", function ($param) use ($bdd) { 
-    $id = $param["trainerId"];
-    return(getTrainerData($bdd, $id));
-});
-
-
-
-
 // TEAMS
 
 get("/teams/:teamsId", function ($param) use ($bdd) {
@@ -77,6 +66,24 @@ get("/teams/:teamsId", function ($param) use ($bdd) {
 
 
 // ACTIVITE 
+
+get("/activities", function ($param) use ($bdd) { 
+    //On récupère les inforations de tri
+    $date = $_GET["date"] ?? null;
+    $coin = $_GET["coin"] ?? null;
+    $name = $_GET["name"] ?? null;
+    $limit = $_GET["limit"] ?? null;
+    $offset = $_GET["offset"] ?? null;
+
+    return(getActivity($bdd, $date, $coin, $name, $limit, $offset));
+});
+
+get("/activities/:activityId", function ($param) use ($bdd) { 
+    $id = (int) $param["activityId"];
+
+    return(getActivityId($bdd, $id));
+});
+
 
 get("/activities/:activityId/sessions/:sessionId", function ($param) use ($bdd) { 
     $id_activity = $param["activityId"];
@@ -106,6 +113,47 @@ delete("/activities/:activityId/sessions/:sessionId", function ($param) use ($bd
 });
 
 
+//COMMENTS
+
+post("/activities/:activityId/comments", function ($param) use ($bdd) { 
+    $id_activity = $param['activityId'];
+    $learner_id = $_POST['learner_id'];
+    $message = $_POST['message'];
+
+    return postComment($bdd, $id_activity, $learner_id, $message);
+});
+
+delete("/activities/:activityId/comments/:commentId", function ($param) use ($bdd) {
+    $id_comment = $param["commentId"];
+
+    return deleteComment($bdd, $id_comment);
+});
+
+
+//MARK 
+
+post("/activities/:activityId/marks", function ($param) use ($bdd) { 
+    $id_activity = $param['activityId'];
+    $learner_id = $_POST['learner_id'];
+    $mark = $_POST['mark'];
+    
+    return postMark($bdd, $id_activity, $learner_id, $mark);
+});
+
+delete("/activities/:activityId/marks", function ($param) use ($bdd) {
+    $id_activity = $param["activityId"];
+    $learner_id =  read_delete()['learner_id'];
+
+    return deleteMark($bdd, $id_activity, $learner_id);
+});
+
+
+// TRAINERS
+
+get("/trainers/:trainerId", function ($param) use ($bdd) { 
+    $id = $param["trainerId"];
+    return(getTrainerData($bdd, $id));
+});
 
 
 header("HTTP/1.0 404");

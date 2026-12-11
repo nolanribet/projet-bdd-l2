@@ -1,15 +1,7 @@
 <?php
+
 function getTeamsData($bdd, $id_team) {
     // on récupère les infos en bdd
-
-    /* 
-    team :  
-        - id  #
-        - name   # 
-        - coin (crédits)   #
-        - learners (liste étudiants)  #
-        - sessions (liste sessions)  #
-     */
 
     $sqlTeams = "SELECT * FROM Groupe WHERE id_groupe ='$id_team'";
     $resTeams = mysqli_query($bdd, $sqlTeams);
@@ -23,7 +15,6 @@ function getTeamsData($bdd, $id_team) {
     }
 
     // Partie session
-
     $sqlSession = "SELECT s.id_session, s.id_enseignant FROM Groupe g JOIN Inscrire i ON g.id_groupe = i.id_groupe JOIN Session s ON i.id_session = s.id_session WHERE g.id_groupe ='$id_team'";
     $resSession = mysqli_query($bdd, $sqlSession);
 

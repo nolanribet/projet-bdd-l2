@@ -64,7 +64,7 @@ function postLearner($bdd, $mail, $password) {
     }
 }
 
-function putLearner($bdd, $id, $new_password) {
+function putLearnerPassword($bdd, $id, $new_password) {
     if(isset($new_password)) {
         $sql = "UPDATE Etudiant SET mot_de_passe = '$new_password' WHERE id_etudiant = '$id'";
         $res = mysqli_query($bdd, $sql);
@@ -74,7 +74,7 @@ function putLearner($bdd, $id, $new_password) {
     }
 }
 
-function putLearnerId ($bdd, $id, $new_state) {
+function putLearnerState($bdd, $id, $new_state) {
     if (isset($new_state)) {
         $sql = "UPDATE Etudiant SET id_statut = '$new_state' WHERE id_etudiant = '$id'";
         $res = mysqli_query($bdd, $sql);
