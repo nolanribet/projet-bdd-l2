@@ -34,7 +34,7 @@ put("/learners/:learnerId", function ($param) use ($bdd) {
     $_PUT = read_put();
     $new_password = mysqli_real_escape_string($bdd, $_PUT['password']);
 
-    return(putLearner($bdd, $id, $new_password));
+    return(putLearnerPassword($bdd, $id, $new_password));
 });
 
 put("/learners/:learnerId/state", function ($param) use ($bdd) {
@@ -42,7 +42,7 @@ put("/learners/:learnerId/state", function ($param) use ($bdd) {
     $_PUT = read_put();
     $new_state = $_PUT['state_id'];
 
-    return (putLearnerId($bdd, $id, $new_state));
+    return (putLearnerState($bdd, $id, $new_state));
 });
 
 
